@@ -1,0 +1,83 @@
+[
+  {
+    "id": "naver",
+    "label": "네이버 블로그",
+    "width": 1080,
+    "height": 1080,
+    "template": "grid-note",
+    "on": true,
+    "legacy": "caption"
+  },
+  {
+    "id": "youtube",
+    "label": "유튜브",
+    "width": 3840,
+    "height": 2160,
+    "template": "talk-poster",
+    "on": true,
+    "legacy": "split"
+  },
+  {
+    "id": "threads",
+    "label": "Threads",
+    "width": 1080,
+    "height": 1350,
+    "template": "threads-point-of-view",
+    "on": true,
+    "legacy": "clean"
+  },
+  {
+    "id": "instagram",
+    "label": "인스타그램 피드",
+    "width": 1080,
+    "height": 1350,
+    "template": "instagram-single-object",
+    "on": true,
+    "legacy": "clean"
+  },
+  {
+    "id": "shorts",
+    "label": "유튜브 쇼츠",
+    "width": 2160,
+    "height": 3840,
+    "template": "shorts-hook-stage",
+    "on": true,
+    "legacy": "upper"
+  },
+  {
+    "id": "reels",
+    "label": "인스타그램 릴스",
+    "width": 1080,
+    "height": 1920,
+    "template": "reels-action-type",
+    "on": true,
+    "legacy": "subtitles"
+  },
+  {
+    "id": "ig-square",
+    "label": "인스타 정사각",
+    "width": 1080,
+    "height": 1080,
+    "template": "instagram-single-object",
+    "on": false,
+    "legacy": "clean"
+  },
+  {
+    "id": "yt-hd",
+    "label": "유튜브 HD",
+    "width": 1280,
+    "height": 720,
+    "template": "record-sleeve",
+    "on": false,
+    "legacy": "split"
+  },
+  {
+    "id": "reel-cover",
+    "label": "릴스 커버 변형",
+    "width": 420,
+    "height": 654,
+    "template": "reels-ribbon-window",
+    "on": false,
+    "legacy": "subtitles"
+  }
+]

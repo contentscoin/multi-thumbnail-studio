@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+/release-work/
+/skills/multi-thumbnail-studio/references/comparison-previews.json

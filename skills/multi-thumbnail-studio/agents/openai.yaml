@@ -1,0 +1,4 @@
+interface:
+  display_name: "프레임프레스 · 썸네일 스튜디오"
+  short_description: "플랫폼별 인기 게시물 원본과 썸네일을 나란히 비교하고 편집·일괄 출력합니다."
+  default_prompt: "$multi-thumbnail-studio로 플랫폼별 원본과 비교하며 내 사진을 편집할 수 있는 썸네일 위젯과 이미지 ZIP을 만들어줘."

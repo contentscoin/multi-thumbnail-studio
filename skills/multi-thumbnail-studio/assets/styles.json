@@ -1,0 +1,803 @@
+[
+  {
+    "id": "threads-pocket-pass",
+    "name": "주머니 속 입장권",
+    "tag": "절취선 · 두 줄 바코드",
+    "description": "TH03의 작은 원형 사진, 색 머리글 밑 흰 티켓, 중앙의 바코드 두 줄을 옮겼습니다. 상단의 원형 사진과 제목·일시를 바꿀 수 있습니다. 하단의 막대는 장식용 패턴입니다.",
+    "refs": [
+      "TH03"
+    ],
+    "primaryRef": "TH03",
+    "photo": "cafe",
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "토요일 커피 시음회",
+      "subtitle": "오후 2시  ·  로스터리 1층",
+      "brief": "원형 표찰에 넣을 라테 한 잔의 근접 사진. 컵을 화면 가운데 놓고 배경은 단순하게 둔다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "threads-field-bulletin",
+    "name": "사진이 있는 공지문",
+    "tag": "제목 상자 · 현장 사진 · 표",
+    "description": "TH12는 테두리 안의 제목, 가운데 현장 사진, 아래쪽 표로 읽는 순서를 정했습니다. 제목과 하단 안내 문구를 따로 편집하고 가운데 사진을 교체할 수 있습니다.",
+    "refs": [
+      "TH12"
+    ],
+    "primaryRef": "TH12",
+    "photo": "travel",
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "항구 산책길 안내",
+      "subtitle": "집결   작은 선착장 앞\n코스   항구에서 전망대까지",
+      "brief": "항구 산책 코스를 소개할 현장 사진. 길과 바닷가 건물이 가운데 가로 프레임에서 함께 보인다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "threads-reaction-sticker",
+    "name": "정면 사진에 반응 하나",
+    "tag": "중앙 대칭 · 하단 이모지",
+    "description": "TH09의 정면 차량과 번호판 앞 하트눈 이모지를 따라 차체 아래쪽에 반응 하나를 겹칩니다. 이모지는 제목 레이어라서 바꾸거나 옮기고 키울 수 있습니다. 차체에 쓰인 표식은 사진에 포함됩니다.",
+    "refs": [
+      "TH09"
+    ],
+    "primaryRef": "TH09",
+    "photo": "feed-motor",
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "😍",
+      "subtitle": "오늘의 발견",
+      "brief": "헤드램프 둘과 앞유리가 대칭으로 보이는 자동차 정면. 하단 중앙은 반응 스티커가 들어갈 자리로 남긴다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "threads-flatlay-kit",
+    "name": "한 벌의 구성품",
+    "tag": "수직 부감 · 펼친 소품",
+    "description": "TH13에서 상자·카드·리본이 밝은 바탕 한 장에 함께 놓여 있습니다. 견본은 종이 위에 놓인 시계·전화기·컵을 위에서 내려다봅니다. 물건 간격과 종이의 인쇄 글자는 사진에 포함되며, 사진 전체의 자르기와 초점은 조정할 수 있습니다.",
+    "refs": [
+      "TH13"
+    ],
+    "primaryRef": "TH13",
+    "photo": "feed-flatlay",
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "오늘의 작업 도구",
+      "subtitle": "위에서 본 작업대",
+      "brief": "밝은 종이 위에 시계와 휴대전화, 컵을 펼쳐 놓고 바로 위에서 찍는다. 밝은 배경 위 사물들의 윤곽과 크기 차이, 대각선 방향이 보인다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "instagram-across-the-board",
+    "name": "마주 앉은 두 사람",
+    "tag": "좌우 투샷 · 가운데 체스판",
+    "description": "IG04는 양옆의 얼굴과 두 사람 사이 체스판으로 삼각형을 만듭니다. 거리 체스 견본에서도 두 얼굴과 판을 함께 담았습니다. 한 사진의 초점을 움직여 두 사람 사이 간격을 살리고, 제목은 필요할 때 켭니다.",
+    "refs": [
+      "IG04",
+      "IG13"
+    ],
+    "primaryRef": "IG04",
+    "photo": "feed-chess",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "골목의 한 수",
+      "subtitle": "길에서 만난 두 사람",
+      "brief": "낮은 체스판을 사이에 두고 두 사람이 좌우에서 마주 앉는다. 두 사람의 얼굴과 가운데 모인 손, 판을 한 컷에 넣는다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "instagram-inverted-portrait",
+    "name": "위에서 내려온 얼굴",
+    "tag": "역방향 인물 · 하단 여백",
+    "description": "IG09처럼 상단에서 거꾸로 들어온 인물과 하단의 빈 면을 맞붙였습니다. 견본 사진은 180도 돌려 준비했습니다. 교체 사진은 입력한 방향으로 열립니다. 이미지 탭에서 180도 돌리거나 사진 높이를 바꾸고, 스타일 탭에서 여백 색을 조정할 수 있습니다.",
+    "refs": [
+      "IG09"
+    ],
+    "primaryRef": "IG09",
+    "photo": "feed-inversion",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "반대편에서",
+      "subtitle": "빛과 얼굴",
+      "brief": "상단 가장자리로 어깨와 몸이 이어지고 거꾸로 선 얼굴이 그 아래로 향하는 흑백 인물 사진. 피사체 주위는 검게 비운다."
+    },
+    "allowHalfTurn": true,
+    "edition": "expanded"
+  },
+  {
+    "id": "instagram-two-row-portrait",
+    "name": "앞줄과 뒷줄",
+    "tag": "기념사진 · 두 높이의 얼굴",
+    "description": "IG17에서 앉은 인물의 얼굴은 아래, 뒤에 선 두 사람의 얼굴은 위에 있습니다. 견본에서는 책상 앞 두 우주인과 뒤에서 지켜보는 두 사람이 두 줄을 만듭니다. 세로로 길어지면 사진 전체를 담습니다.",
+    "refs": [
+      "IG17"
+    ],
+    "primaryRef": "IG17",
+    "photo": "feed-signing",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "출발을 앞두고",
+      "subtitle": "기념 서명",
+      "brief": "탁자 앞에서 기념책에 서명하고 뒤에서 동료가 지켜보는 기록 사진. 앞사람의 손과 뒷사람의 얼굴이 한 화면에 들어온다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "instagram-airborne-action",
+    "name": "발이 뜨는 순간",
+    "tag": "전신 동작 · 배경의 관중",
+    "description": "IG21은 뛰어오른 선수를 앞에 두고 뒤의 동료와 관중은 작게 남깁니다. 견본에서는 농구 선수의 손끝에서 발까지와 뒤 선수들을 함께 담습니다. 초점을 옮겨 동작이 향하는 쪽을 열어 둡니다.",
+    "refs": [
+      "IG21"
+    ],
+    "primaryRef": "IG21",
+    "photo": "feed-jump",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "코트 위 한순간",
+      "subtitle": "경기 전 연습",
+      "brief": "농구 코트 왼쪽에서 한 선수가 골대를 향해 뛰어오른다. 공을 든 손부터 공중에 뜬 발, 뒤에서 보는 작은 인물과 바닥을 한 장에 담는다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "shorts-door-scene",
+    "name": "문 안의 한 장면",
+    "tag": "문틀 · 전신 · 무문구",
+    "description": "YS01에서는 엘리베이터 문틀이 여러 사람의 전신을 한 장면으로 묶습니다. 새 사진은 문 양옆과 문인방, 그 안의 인물을 함께 담고 제목을 숨깁니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS01",
+    "refs": [
+      "YS01"
+    ],
+    "photo": "vex-door",
+    "sample": {
+      "title": "문을 열면",
+      "subtitle": "마을의 초상",
+      "brief": "문틀 전체와 문 안에 선 사람의 전신이 함께 보이는 세로 다큐 사진. 문 양옆을 남기고 타이포그래피는 넣지 않는다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "shorts-subject-labels",
+    "name": "동작 비교 라벨",
+    "tag": "두 피사체 · 개별 표식",
+    "description": "YS06에서 여러 사람의 머리 위에 서로 다른 퍼센트가 붙습니다. 두 무용수의 다른 동작을 비교하도록 인물마다 짧은 라벨을 붙이고, 각 라벨의 위치와 색을 따로 정합니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS06",
+    "refs": [
+      "YS06"
+    ],
+    "photo": "vex-dance",
+    "sample": {
+      "title": "준비",
+      "subtitle": "도약",
+      "brief": "서로 다른 동작을 취한 두 무용수가 한 프레임의 좌우에 있다. 두 사람의 머리 위는 짧은 라벨이 들어가도록 비워 둔다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "shorts-arrow-note",
+    "name": "화살표로 짚는 한 컷",
+    "tag": "형광 밑줄 · 사진 속 지시선",
+    "description": "YS15의 밝은 지면에는 형광색을 댄 제목, 현장 사진 위 점선 화살표, 아래쪽의 작은 설명이 있습니다. 사진 안에서 화살표의 시작점과 끝점을 지정하고 포인트색으로 색을 바꿉니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS15",
+    "refs": [
+      "YS15"
+    ],
+    "photo": "vex-road",
+    "sample": {
+      "title": "이 길의 끝에는",
+      "subtitle": "내리막의 자전거를 찾아보세요",
+      "brief": "자전거 한 대가 구불구불한 고갯길 오른쪽으로 내려간다. 도로와 능선이 함께 보이고 피사체의 왼쪽에는 짧은 대각선 화살표를 그릴 자리가 있다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "shorts-mid-meme",
+    "name": "여백 속 반응 밈",
+    "tag": "넓은 윗여백 · 사진 바로 위 제목",
+    "description": "YS20에서 제목은 넓은 흰 여백 아래, 작은 반응 장면의 윗변 바로 위에 걸립니다. 외곽선 제목과 사진 아래의 짧은 코멘트를 따로 편집합니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS20",
+    "refs": [
+      "YS20"
+    ],
+    "photo": "vex-cheetah",
+    "sample": {
+      "title": "방금 뭐라고?",
+      "subtitle": "카메라 밖에서 들린 소리",
+      "brief": "치타가 고개를 돌려 무언가를 바라보는 반응 컷. 얼굴과 시선이 가로 클로즈업에 함께 들어오며 텍스트는 넣지 않는다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "reels-diagonal-duo",
+    "name": "사선으로 만난 두 얼굴",
+    "tag": "대각 경계 · 인물 두 컷",
+    "description": "IR14는 얼굴 두 개를 사선의 양쪽에 각기 다른 크기로 배치했습니다. 왼쪽과 오른쪽을 각각 크롭하며, 두 번째 사진을 넣어 다른 인물과 짝지을 수 있습니다. 기본 문구는 숨겼습니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR14",
+    "refs": [
+      "IR14"
+    ],
+    "photo": "vex-friends",
+    "sample": {
+      "title": "왼쪽의 표정",
+      "subtitle": "오른쪽의 표정",
+      "brief": "왼쪽에는 모자를 쓴 인물의 옆모습을 두고 오른쪽에는 정면을 보는 인물의 반응을 담는다. 양쪽 얼굴이 겹치지 않게 서로 다른 촬영 거리와 배경 톤을 고른다."
+    },
+    "secondaryImage": true,
+    "secondaryPhoto": "reaction",
+    "edition": "expanded"
+  },
+  {
+    "id": "reels-cinema-center",
+    "name": "와이드 컷의 중앙 질문",
+    "tag": "가로 장면 · 중앙 한 문장",
+    "description": "IR13의 원본 표지는 가로 장면 한가운데 작은 흰 질문을 둡니다. 세로 출력에서도 넓은 장면이 잘리지 않게 가운데 가로 창을 놓고 위아래를 어두운 여백으로 채웠습니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR13",
+    "refs": [
+      "IR13"
+    ],
+    "photo": "vex-surf",
+    "sample": {
+      "title": "어디까지 탈 수 있을까?",
+      "subtitle": "파도를 읽는 시간",
+      "brief": "긴 파도를 타는 사람을 오른쪽에 두고 왼쪽에는 물결을 길게 남긴 수평 와이드샷. 화면 중앙은 한 줄의 작은 흰 문장이 올라갈 조용한 중간톤."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "reels-diagonal-detail",
+    "name": "비스듬한 초근접",
+    "tag": "부분만 보이는 크롭 · 무문구",
+    "description": "IR10은 자동차 전체 대신 범퍼와 번호판 가장자리의 대각선으로 프레임을 채웁니다. 견본은 반대 방향으로 뻗은 범퍼와 헤드램프만 크게 담습니다. 확대율과 초점으로 남길 선을 고를 수 있습니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR10",
+    "refs": [
+      "IR10"
+    ],
+    "photo": "vex-car",
+    "sample": {
+      "title": "크롬의 곡선",
+      "subtitle": "헤드램프 디테일",
+      "brief": "빈티지 자동차 앞부분에 바짝 다가간 사진. 대각으로 흐르는 금속 범퍼와 헤드램프만 크게 보이고 차체 전체는 프레임 밖으로 자른다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "reels-square-whisper",
+    "name": "정방형 속 작은 대사",
+    "tag": "정면 얼굴 · 하단 미세 자막",
+    "description": "IR09는 정방형 안에서 얼굴과 손에 든 물건을 가까이 보여 주고 아래쪽에 아주 작은 흰 대사를 놓습니다. 세로판에서는 가운데 정방형을 살리고 사진 바깥을 같은 사진의 어두운 연장으로 채웠습니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR09",
+    "refs": [
+      "IR09"
+    ],
+    "photo": "vex-observer",
+    "sample": {
+      "title": "천천히 보면 보여요.",
+      "subtitle": "관찰의 순간",
+      "brief": "정면을 바라보는 사진가가 돋보기를 눈앞에 든 흑백 초상. 눈과 유리 테두리를 중앙에 두고 턱 아래는 작은 대사 한 줄의 자리를 남긴다."
+    },
+    "edition": "expanded"
+  },
+  {
+    "id": "threads-point-of-view",
+    "name": "손앞의 현장",
+    "tag": "1인칭 · 손과 풍경",
+    "description": "TH16은 비행기 앞에 여권을 든 손을 담았습니다. TH15·22도 화면 앞의 손과 뒤에 보이는 장소가 함께 상황을 전합니다. 이 구도에 맞춰 화면 가득 사진을 놓고 문구는 숨겼습니다.",
+    "refs": [
+      "TH16",
+      "TH15",
+      "TH22"
+    ],
+    "primaryRef": "TH16",
+    "photo": "feed-lens",
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "렌즈 너머의 호수",
+      "subtitle": "할슈타트에서",
+      "brief": "호숫가에서 손에 든 카메라 렌즈와 손가락이 화면 가까이에 보이고 그 너머로 산과 호수가 펼쳐진다. 손과 풍경을 함께 담은 여행자의 1인칭 장면. 이미지 위에 글자를 넣지 않는다."
+    }
+  },
+  {
+    "id": "threads-one-line",
+    "name": "대화를 여는 한 줄",
+    "tag": "검정 바탕 · 중앙 문장",
+    "description": "TH20의 검정 바탕과 흰 한 문장을 따라 글 하나를 중앙에 둡니다. 기본 배경은 단색이고 별도 사진을 넣거나 보조 문구를 켤 수 있습니다.",
+    "refs": [
+      "TH20"
+    ],
+    "primaryRef": "TH20",
+    "photo": null,
+    "imageOptional": true,
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "취향은 바뀔까?",
+      "subtitle": "오늘의 질문",
+      "brief": "검정 단색과 짧은 문장. 사진을 쓸 때는 가운데 문장을 방해하지 않는 단순한 배경."
+    }
+  },
+  {
+    "id": "threads-scene-caption",
+    "name": "현장 두 줄 자막",
+    "tag": "현장 사진 · 하단 발췌",
+    "description": "TH14의 얼굴 아래 어두운 면과 흰색·청록색 자막을 사용합니다. 제목과 강조 문장의 색, 좌표, 행간을 따로 바꿀 수 있습니다.",
+    "refs": [
+      "TH14",
+      "TH10",
+      "TH21"
+    ],
+    "primaryRef": "TH14",
+    "photo": "talk",
+    "format": "threads",
+    "platform": "threads",
+    "group": "Threads",
+    "sample": {
+      "title": "눈이 마주치자",
+      "subtitle": "웃음이 번졌다",
+      "brief": "카페에서 마주 앉은 두 사람이 눈을 맞추는 현장 사진. 시선과 표정이 프레임 위쪽에 오고 아래쪽에는 자막을 넣을 어두운 여백."
+    }
+  },
+  {
+    "id": "instagram-single-object",
+    "name": "정물 한 점",
+    "tag": "흰 여백 · 무문구",
+    "description": "IG02의 달걀처럼 단일 피사체의 윤곽과 작은 그림자가 보이도록 흰 바탕 중앙에 사진 전체를 배치합니다. 제목·보조 문구는 처음에 숨깁니다.",
+    "refs": [
+      "IG02"
+    ],
+    "primaryRef": "IG02",
+    "photo": "feed-apple",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "사과 한 알",
+      "subtitle": "빛과 그림자",
+      "brief": "밝은 흰 바탕 위에 잘 익은 사과 한 알을 놓은 자연광 정물. 전체 윤곽과 아래쪽의 약한 그림자를 살리고 다른 물체와 글자는 제외."
+    }
+  },
+  {
+    "id": "instagram-place-portrait",
+    "name": "장소 속 한 사람",
+    "tag": "원경 · 무문구",
+    "description": "IG06·07·20처럼 공간과 인물을 한 화면에 담습니다. 먼 인물을 따라 초점을 옮길 수 있고, 제목과 보조 문구를 켜면 별도 레이어로 조정할 수 있습니다.",
+    "refs": [
+      "IG06",
+      "IG07",
+      "IG20"
+    ],
+    "primaryRef": "IG06",
+    "photo": "feed-hiker",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "능선 위에서",
+      "subtitle": "치우카슈산, 루마니아",
+      "brief": "해 질 무렵 루마니아의 산줄기를 담은 넓은 풍경. 능선에 선 한 사람이 작지만 눈에 띄고, 능선을 따라 거리감이 보이는 원경."
+    }
+  },
+  {
+    "id": "instagram-hands-detail",
+    "name": "손끝의 디테일",
+    "tag": "근접 촬영 · 무문구",
+    "description": "IG08처럼 반지를 낀 손에 초점을 맞춥니다. IG14와 IG05에서도 손에 든 물건이 순간의 의미를 전합니다. 사진은 프레임을 채우고 손가락과 물건을 중심으로 크롭할 수 있습니다.",
+    "refs": [
+      "IG08",
+      "IG14",
+      "IG05"
+    ],
+    "primaryRef": "IG08",
+    "photo": "feed-ring",
+    "format": "instagram",
+    "platform": "instagram",
+    "group": "인스타그램 피드",
+    "sample": {
+      "title": "손끝에 남은 순간",
+      "subtitle": "빛을 받은 반지",
+      "brief": "손을 카메라 가까이 내밀고, 가느다란 반지와 손가락에 초점을 맞춘 기념사진. 뒤로는 웃는 얼굴이 흐리게 보인다. 별도 타이틀과 그래픽은 넣지 않는다."
+    }
+  },
+  {
+    "id": "shorts-hook-stage",
+    "name": "쇼츠 투톤 헤드라인",
+    "tag": "검은 타이틀 띠 · 중앙 장면",
+    "description": "검은 지면의 작은 첫 줄에서 청록색 핵심 문장으로 읽고, 이어지는 장면에서 내용을 확인합니다. 세로 작업판에서는 두 줄 모두 사진 바깥에 놓입니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS08",
+    "refs": [
+      "YS08",
+      "YS04",
+      "YS07",
+      "YS09",
+      "YS10",
+      "YS11",
+      "YS12",
+      "YS16",
+      "YS17"
+    ],
+    "photo": "cafe",
+    "sample": {
+      "title": "하트가 되는 순간",
+      "subtitle": "흰 거품 한 줄이",
+      "brief": "라테 아트 하트와 컵 가장자리가 동시에 보이는 커피 장면. 거품의 윤곽은 중앙에 남기고 사진에는 글자를 넣지 않는다."
+    }
+  },
+  {
+    "id": "shorts-caption-card",
+    "name": "쇼츠 한 컷 이야기",
+    "tag": "밝은 지면 · 장면 아래 한마디",
+    "description": "밝은 세로 카드에 한 장면을 크게 삽입하고, 사진 바로 아래 두 줄 문장으로 마무리합니다. 원본 장면에 여백이 없어도 대사를 읽을 수 있습니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS05",
+    "refs": [
+      "YS05",
+      "YS13",
+      "YS15",
+      "YS19",
+      "YS20"
+    ],
+    "photo": "food",
+    "sample": {
+      "title": "토스트 한 장으로\n달라진 아침",
+      "subtitle": "브런치 노트",
+      "brief": "식탁 위 달걀 토스트가 정중앙에 놓인 한 컷. 반숙 노른자와 토스트 모서리가 함께 들어오게 잡는다."
+    }
+  },
+  {
+    "id": "shorts-pov-scene",
+    "name": "쇼츠 POV 클로즈업",
+    "tag": "전체 장면 · 상단 상황 자막",
+    "description": "소품이나 행동을 화면 가득 잡고 상단에 짧은 상황 자막을 둡니다. 작은 두 번째 줄에 번역이나 한마디를 더할 수 있습니다.",
+    "platform": "shorts",
+    "group": "유튜브 쇼츠",
+    "format": "shorts",
+    "primaryRef": "YS03",
+    "refs": [
+      "YS03",
+      "YS01",
+      "YS02",
+      "YS06"
+    ],
+    "photo": "music",
+    "sample": {
+      "title": "POV: 고르다 보면 한 시간",
+      "subtitle": "Just one more record.",
+      "brief": "음반 선반에서 오늘 들을 판을 고르는 시점. 음반의 등과 헤드폰을 가까이 잡아 화면을 채우고 위쪽에는 작은 문구 한 줄의 자리를 둔다."
+    }
+  },
+  {
+    "id": "reels-action-type",
+    "name": "릴스 액션 카피",
+    "tag": "전면 장면 · 기운 노란 제목",
+    "description": "인물과 손의 동작을 화면 가득 보여주고 몸통 쪽에 비스듬한 밝은 두 줄을 얹습니다. 사진과 글자 사이의 대비는 하단의 옅은 음영으로 조절합니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR04",
+    "refs": [
+      "IR04",
+      "IR02"
+    ],
+    "photo": "talk",
+    "sample": {
+      "title": "표정이\n말하는 순간",
+      "subtitle": "웃음이 번지는 대화",
+      "brief": "상대에게 반응하며 미소 짓는 얼굴을 윗부분에 잡은 장면. 표정과 손동작은 비우고 하단의 옷과 배경 위로 문구를 얹을 자리를 둔다."
+    }
+  },
+  {
+    "id": "reels-air-title",
+    "name": "릴스 여백 타이틀",
+    "tag": "상단 풍경 · 흰 두 줄 제목",
+    "description": "하늘이나 안개처럼 자연스럽게 비어 있는 위쪽에 흰 제목을 얹습니다. 아래에는 사람과 지형이 한 장면으로 이어지도록 사진을 채웁니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR06",
+    "refs": [
+      "IR06",
+      "IR05"
+    ],
+    "photo": "feed-hiker",
+    "sample": {
+      "title": "능선에 닿는\n첫 햇살",
+      "subtitle": "산길의 아침",
+      "brief": "안개 낀 산능선 아래쪽에 작은 등산객이 서 있다. 위쪽에는 빛이 비치는 안개와 먼 산이 부드럽게 이어져 흰 제목을 읽을 수 있다."
+    }
+  },
+  {
+    "id": "reels-ribbon-window",
+    "name": "릴스 사선 프레임",
+    "tag": "사선 색면 · 무문구 현장 컷",
+    "description": "서로 반대편에서 들어오는 두 개의 사선 색면으로 사진을 감쌉니다. 사람과 장소가 중심에서 바로 읽히도록 제목과 보조 문구는 처음에 숨깁니다.",
+    "platform": "reels",
+    "group": "인스타그램 릴스",
+    "format": "reels",
+    "primaryRef": "IR11",
+    "refs": [
+      "IR11",
+      "IR14",
+      "IR18"
+    ],
+    "photo": "travel",
+    "sample": {
+      "title": "절벽 위의 마을",
+      "subtitle": "리구리아 해안",
+      "brief": "해안 절벽 위의 집들과 푸른 수면을 한 장면에 담는다. 시선을 끄는 마을은 중앙에, 모서리에는 하늘과 바다를 남긴다."
+    }
+  },
+  {
+    "id": "talk-poster",
+    "name": "인터뷰 포스터",
+    "tag": "인물 · 발언",
+    "description": "인물 표정을 크게 남기고 어두운 여백에 형광색 발언을 두 줄로 올립니다.",
+    "refs": [
+      "GG01",
+      "GG05",
+      "CY08",
+      "CY12",
+      "YT13"
+    ],
+    "photo": "talk",
+    "format": "youtube",
+    "sample": {
+      "title": "질문 하나로\n달라진 대화",
+      "subtitle": "대화의 기술 · 인터뷰",
+      "brief": "서로 대화하는 두 사람. 오른쪽 인물의 얼굴과 표정에 초점, 왼쪽 아래는 차분한 음영."
+    },
+    "group": "토크·예능"
+  },
+  {
+    "id": "grid-note",
+    "name": "모눈 카페 노트",
+    "tag": "모눈 · 스냅사진",
+    "description": "줄지에 손으로 붙인 듯한 사진과 작은 색 테이프를 놓고 메모처럼 제목을 씁니다.",
+    "refs": [
+      "CB10",
+      "CB11",
+      "CB19",
+      "CB21"
+    ],
+    "photo": "cafe",
+    "format": "naver",
+    "sample": {
+      "title": "내가 찾은\n동네 카페",
+      "subtitle": "카페 탐방 노트",
+      "brief": "작은 동네 카페의 테이블을 위에서 본 장면. 라테 잔과 손글씨 메모의 질감이 보이는 자연광."
+    },
+    "group": "블로그·라이프"
+  },
+  {
+    "id": "travel-journal",
+    "name": "여행 엽서",
+    "tag": "풍경 · 명조",
+    "description": "풍경 전체를 얇은 테두리로 감싸고 소인 아래에 명조 제목을 배치합니다.",
+    "refs": [
+      "CY03",
+      "CY16",
+      "CY17",
+      "CB23",
+      "NB15"
+    ],
+    "photo": "travel",
+    "format": "youtube",
+    "sample": {
+      "title": "이탈리아,\n바다 마을",
+      "subtitle": "리구리아 해안 여행기",
+      "brief": "리구리아 해안 마을의 선명한 건물과 바다. 중앙의 수평선과 지붕을 살리는 넓은 풍경 사진."
+    },
+    "group": "여행·음악"
+  },
+  {
+    "id": "reaction-frame",
+    "name": "리액션 프레임",
+    "tag": "표정 · 예능 자막",
+    "description": "선명한 테두리 안에 표정을 담고 색 띠와 외곽선 대사로 반응을 강조합니다.",
+    "refs": [
+      "GG02",
+      "GG03",
+      "GG04",
+      "GG07",
+      "CY23",
+      "IR04"
+    ],
+    "photo": "reaction",
+    "format": "youtube",
+    "sample": {
+      "title": "이 장면에서\n다들 터졌다",
+      "subtitle": "리액션 토크",
+      "brief": "웃음을 터뜨린 인물의 눈과 입이 위쪽에 보이는 클로즈업. 아래 어깨 부근은 자막 공간."
+    },
+    "group": "토크·예능"
+  },
+  {
+    "id": "table-magazine",
+    "name": "테이블 매거진",
+    "tag": "카페 · 매거진",
+    "description": "종이색 지면 중앙에 사진을 얹고 위쪽의 큰 명조 제목과 아래쪽 캡션을 가는 선으로 정리합니다.",
+    "refs": [
+      "CB13",
+      "CB16",
+      "CB22"
+    ],
+    "photo": "cafe",
+    "format": "naver",
+    "sample": {
+      "title": "Table Journal",
+      "subtitle": "라테 한 잔이 있는 오후",
+      "brief": "짙은 식탁 위의 라테와 작은 레시피 카드. 질감이 남는 부드러운 창가 빛."
+    },
+    "group": "블로그·라이프"
+  },
+  {
+    "id": "recipe-card",
+    "name": "브런치 레시피",
+    "tag": "음식 · 찢은 종이",
+    "description": "크림색 레시피 지면과 음식 사진 사이에 찢은 종이 경계를 두고 붉은 제목을 크게 얹습니다.",
+    "refs": [
+      "CY19",
+      "CB06",
+      "NB09",
+      "NB10"
+    ],
+    "photo": "food",
+    "format": "instagram",
+    "sample": {
+      "title": "주말의\n달걀 토스트",
+      "subtitle": "브런치 레시피",
+      "brief": "아보카도와 반숙 달걀을 올린 토스트. 나무 테이블 위 검은 접시, 노른자와 잎의 대비가 선명한 사진."
+    },
+    "group": "블로그·라이프"
+  },
+  {
+    "id": "record-sleeve",
+    "name": "바이닐 플레이리스트",
+    "tag": "음악 · 음반",
+    "description": "선명한 색면 위에 음반 홈과 원형 사진 라벨을 그려 굵은 제목과 한 장의 음반 커버를 만듭니다.",
+    "refs": [
+      "CY11",
+      "CY05",
+      "CY20",
+      "YT04"
+    ],
+    "photo": "music",
+    "format": "youtube",
+    "sample": {
+      "title": "바늘을\n내리면",
+      "subtitle": "주말의 재즈 플레이리스트",
+      "brief": "음반 선반과 헤드폰. 재킷의 종이와 헤드폰의 질감이 원형 라벨 안에서 읽히는 근경."
+    },
+    "group": "여행·음악"
+  },
+  {
+    "id": "split",
+    "name": "좌우 분할",
+    "tag": "사진 + 제목",
+    "description": "가로는 글과 사진을 좌우에, 세로는 사진 아래에 제목을 둡니다.",
+    "refs": [
+      "YT06",
+      "YT13"
+    ]
+  },
+  {
+    "id": "clean",
+    "name": "사진 한 장",
+    "tag": "무문구",
+    "description": "얼굴·제품·장소를 화면 가득 보여 줍니다. 제목과 설명은 처음에 숨깁니다.",
+    "refs": [
+      "NB06",
+      "NB10",
+      "IG01",
+      "IG02",
+      "YS01",
+      "IR18",
+      "TH08"
+    ]
+  },
+  {
+    "id": "caption",
+    "name": "사진 아래 캡션",
+    "tag": "하단 지면",
+    "description": "사진 아래 미색 지면에 제목과 작은 설명을 넣습니다.",
+    "refs": [
+      "NB14",
+      "YS05",
+      "YS20"
+    ]
+  },
+  {
+    "id": "upper",
+    "name": "상단 헤드라인",
+    "tag": "상단 두 줄",
+    "description": "짙은 상단 띠에 짧은 제목을 놓고 아래 사진에서 표정이나 행동을 보여 줍니다.",
+    "refs": [
+      "YS04",
+      "YS07",
+      "YS12",
+      "IR05",
+      "IR06"
+    ]
+  },
+  {
+    "id": "subtitles",
+    "name": "장면 위 자막",
+    "tag": "강조 문구",
+    "description": "사진 중하단에 외곽선이 있는 강조 문구를 얹습니다.",
+    "refs": [
+      "YT02",
+      "YT07",
+      "YT16",
+      "NB23",
+      "IR02",
+      "IR04",
+      "TH10"
+    ]
+  },
+  {
+    "id": "inset",
+    "name": "여백 속 이미지",
+    "tag": "액자형",
+    "description": "바탕색이 드러나는 액자 안에 사진이나 삽화를 넣고 바깥에 글을 둡니다.",
+    "refs": [
+      "YT04",
+      "YT12",
+      "YT18",
+      "YS05",
+      "YS15",
+      "TH05"
+    ]
+  }
+]

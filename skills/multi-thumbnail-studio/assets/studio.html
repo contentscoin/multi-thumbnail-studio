@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프레임프레스 · 썸네일 스튜디오</title>
+<style>/*__STUDIO_CSS__*/</style></head><body>
+<header class="top"><div class="brand"><i aria-hidden="true"></i><span>Framepress</span><small>썸네일 스튜디오</small></div><div class="tools">
+<button id="browse">템플릿 카탈로그</button><button id="load">프로젝트 열기</button><button id="save">프로젝트 저장</button><button id="batch" class="primary">ZIP 내보내기</button></div></header>
+<section id="catalog" aria-labelledby="catalogTitle" hidden><div class="catalog-intro"><div><h1 id="catalogTitle">플랫폼별 썸네일</h1><p>상위 게시물의 원본과 템플릿을 비교하고, 내 사진과 문구로 편집하세요.</p></div><button id="resume">편집기로 이동 →</button></div><div class="catalog-filters" id="groups" aria-label="플랫폼 선택"></div>
+<div class="catalog-layout"><div class="catalog-library"><div class="section-title"><h2 id="catalogPlatform">템플릿</h2><small id="pickCount"></small></div><div id="editionFilter" class="seg" role="group" aria-label="표시할 템플릿" hidden><button id="allEditions" aria-pressed="true" aria-controls="catalogGrid">전체</button><button id="expandedOnly" aria-pressed="false" aria-controls="catalogGrid">추가된 디자인</button></div><div id="catalogGrid"></div></div>
+<section id="catalogFeature" class="comparison-feature"><div class="feature-head"><h2 id="featureTitle"></h2><button id="applyPick" class="primary">비교하며 편집</button></div><div id="sampleComparison"></div></section></div>
+<div class="source-bar"><details id="platformStudy"><summary>표본과 선정 기준</summary><div id="studyBody"></div></details><button id="catalogRefs">전체 레퍼런스 ↗</button></div></section>
+<nav class="jump" aria-label="작업 도구 이동"><a href="#workspace">캔버스</a><a href="#library">템플릿</a><a href="#inspector">편집 도구</a></nav>
+<main>
+<aside class="library panel" id="library"><div class="section-title"><h2>템플릿</h2><span id="styleCount"></span></div><div id="templates"></div>
+<details id="legacyPick"><summary>기본 레이아웃</summary><div id="classicTemplates"></div></details>
+<button id="refs" class="refbtn">디자인 레퍼런스 <span>↗</span></button></aside>
+<section class="workspace" id="workspace"><div class="workspace-title"><div><span class="kicker">CANVAS</span><h1 id="canvasLabel">유튜브</h1></div><div class="tools"><button id="compareToggle" aria-pressed="false" aria-controls="liveComparison">원본과 나란히</button><button id="single">현재 규격 저장 ↓</button></div></div>
+<div id="canvasHome"><div class="mat" id="editMat"><div class="canvas-wrap"><canvas id="stage" aria-label="썸네일 편집 캔버스"></canvas></div></div></div><div id="liveComparison" hidden></div>
+<div class="canvas-meta"><span id="dimensions"></span><label><input type="checkbox" id="guide"> 중앙 크롭 가이드</label></div><div class="warning" id="warning" role="status"></div>
+<div class="section-title target-title"><h2>출력 규격</h2><button id="proof">선택 규격 모아보기</button></div><div id="targets"></div>
+<details class="extra"><summary>사용자 규격 추가</summary><div class="custom-fields"><label>이름<input id="customName" value="사용자 규격" maxlength="40"></label><label>너비 (px)<input id="customW" type="number" min="128" max="4096" value="1200"></label><label>높이 (px)<input id="customH" type="number" min="128" max="4096" value="630"></label><button id="addFormat">추가</button></div></details></section>
+<aside class="inspector panel" id="inspector"><div class="section-title"><h2>편집</h2><button id="undo" title="직전 편집 되돌리기">↶ 되돌리기</button></div>
+<div class="tabs" role="group" aria-label="편집 항목"><button data-tab="text" aria-pressed="true">텍스트</button><button data-tab="image">이미지</button><button data-tab="style">스타일</button></div>
+<div id="textPane"><h3>공통 문구</h3><label>제목<textarea id="projectTitle" rows="2" maxlength="600"></textarea></label><label>보조 문구<input id="projectSub" maxlength="400"></label>
+<hr><h3>현재 규격의 텍스트</h3><div class="seg" role="group" aria-label="텍스트 레이어"><button data-layer="title">제목</button><button data-layer="subtitle">보조 문구</button></div>
+<div class="checkrow"><label><input type="checkbox" id="layerVisible"> 표시</label><label><input type="checkbox" id="localCopy"> 전용 문구</label></div><textarea id="overrideText" aria-label="이 규격 전용 문구" rows="2" hidden maxlength="600"></textarea>
+<div class="duo"><label>X (px)<input id="tx" type="number"></label><label>Y (px)<input id="ty" type="number"></label>
+<label>글자 크기 (px)<input id="size" type="number" min="1"></label><label>문구 폭 (px)<input id="tw" type="number" min="1"></label>
+<label>행간 배수<input id="lh" type="number" min="0.6" max="3" step="0.01"></label><label>외곽선 (px)<input id="stroke" type="number" min="0" max="96"></label></div>
+<div class="duo"><label>글꼴<select id="font"><option value="display">검은고딕</option><option value="book">고운바탕 Bold</option><option value="sans">고딕</option><option value="serif">명조</option><option value="mono">모노</option></select></label><label>굵기<select id="weight"><option>400</option><option>600</option><option>700</option><option>900</option></select></label></div>
+<div class="duo"><label>정렬<select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label>글자색<input type="color" id="tc"></label></div></div>
+<div id="imagePane" hidden><h3>사진 · 생성 이미지</h3><label>교체 범위<select id="imageScope"><option value="one">현재 규격</option><option value="all">모든 규격</option></select></label><button id="upload" class="wide">이미지 불러오기</button><button id="useShared" class="wide">현재 규격에 공통 이미지 사용</button>
+<div class="duo"><label>프레임 X (px)<input id="ix" type="number"></label><label>프레임 Y (px)<input id="iy" type="number"></label><label>프레임 폭 (px)<input id="iw" type="number" min="1"></label><label>프레임 높이 (px)<input id="ih" type="number" min="1"></label>
+<label>초점 X (%)<input id="fx" type="number" min="0" max="100"></label><label>초점 Y (%)<input id="fy" type="number" min="0" max="100"></label><label>확대 (%)<input id="zoom" type="number" min="100" max="500"></label><label>배치<select id="fit"><option value="cover">채우기</option><option value="contain">전체 보기</option></select></label></div>
+<div id="rotationRow" class="checkrow" hidden><label><input type="checkbox" id="halfTurn"> 사진 180° 돌리기</label></div>
+<section id="secondaryPane" hidden><hr><h3>오른쪽 장면</h3><button id="uploadSecondary" class="wide">오른쪽 사진 불러오기</button><button id="clearSecondary" class="wide">같은 사진을 두 장면에 사용</button><input id="secondFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><div class="duo"><label>오른쪽 초점 X (%)<input id="secondFx" type="number" min="0" max="100"></label><label>오른쪽 초점 Y (%)<input id="secondFy" type="number" min="0" max="100"></label></div></section>
+<hr><h3>생성 이미지 지시문</h3><label>피사체 · 분위기<textarea id="brief" rows="3" maxlength="2000"></textarea></label><textarea id="prompt" aria-label="생성용 지시문" readonly rows="5"></textarea><button class="wide" id="copyPrompt">지시문 복사</button><p class="hint">Codex에 지시문을 전달해 이미지를 생성한 뒤 이곳에서 교체할 수 있습니다.</p></div>
+<div id="stylePane" hidden><h3 id="styleName"></h3><p class="hint" id="styleDesc"></p><button class="wide" id="styleRefs">이 템플릿의 근거 사례</button>
+<section id="arrowPane" hidden><h3>사진 속 화살표</h3><div class="duo"><label>시작 X (%)<input id="arrow-startX" type="number" min="0" max="100"></label><label>시작 Y (%)<input id="arrow-startY" type="number" min="0" max="100"></label><label>끝 X (%)<input id="arrow-endX" type="number" min="0" max="100"></label><label>끝 Y (%)<input id="arrow-endY" type="number" min="0" max="100"></label></div></section>
+<div class="duo"><label>배경색<input id="bg" type="color"></label><label>포인트색<input id="accent" type="color"></label></div><label>이미지 음영 (%)<input id="shade" type="number" min="0" max="95"></label><button class="wide" id="styleAll">현재 스타일을 모든 규격에 적용</button><p class="hint">템플릿, 색, 서체와 조정한 배치를 각 규격에 맞춥니다. 규격별 문구와 교체한 이미지는 유지됩니다.</p>
+<hr><h3>저장 형식</h3><label>내보내기<select id="fileType"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label></div></aside></main>
+<dialog id="research"><div class="dialog-top"><div><span class="kicker">REFERENCE LIBRARY</span><h2>디자인 레퍼런스</h2></div><button id="closeRefs" aria-label="닫기">닫기 ×</button></div>
+<label>자료 선택<select id="refFilter"></select></label><div id="researchScope"></div><div id="refList"></div></dialog>
+<dialog id="proofDialog"><div class="dialog-top"><h2>선택한 출력 규격</h2><button id="closeProof">닫기 ×</button></div><div id="proofGrid"></div></dialog>
+<footer><details><summary>예제 사진과 글꼴 출처</summary><div id="credits"></div></details></footer>
+<div id="status" role="status" aria-live="polite"></div><input type="file" id="projectFile" accept=".json,application/json" hidden><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<script type="application/json" id="bundle">__STUDIO_BUNDLE__</script><script>/*__STUDIO_JS__*/</script></body></html>
