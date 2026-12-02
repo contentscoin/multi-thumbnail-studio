@@ -30,6 +30,10 @@ function sync(){
   $("undo").disabled=!history.length;
   $("batch").textContent="ZIP 내보내기 ("+project.selected.length+")";$("batch").disabled=!project.selected.length;
   $("proof").disabled=!project.selected.length;
+  const recipients=checkedStyleTargets();
+  $("styleSelected").disabled=!recipients.length;
+  $("styleSelected").textContent=recipients.length?"체크한 "+recipients.length+"개 규격에 적용":"체크한 규격에 적용";
+  $("styleRecipients").textContent=recipients.length?recipients.map(id=>project.formats[id].label).join(" · "):"출력 규격에서 스타일을 받을 다른 규격을 체크하세요.";
   $("accent").disabled=!templateInfo(f).sample&&!["split","inset"].includes(f.template);
   $("weight").disabled=["display","book"].includes(l.family);
   $("secondaryPane").hidden=!templateInfo(f).secondaryImage;
@@ -55,12 +59,15 @@ async function stage(){
   art=draw(canvas,f,p,img,{scale:Math.min(scale*(window.devicePixelRatio||1),1.5),guide:$("guide").checked,secondary});
   $("warning").textContent=art.warnings.join(" ");
 }
-function changeStyle(id,key){
-  const old=project.formats[id],f=preset(key,old.width,old.height);
+function restyledFormat(old,key){
+  const f=preset(key,old.width,old.height);
   f.label=old.label;f.image.src=old.image.src;
   if(old.image.secondarySrc||old.image.usePrimaryOnRight)for(const k of Object.keys(secondaryDefaults))f.image[k]=old.image[k];
   for(const k of ["title","subtitle"])f.layers[k].text=old.layers[k].text;
-  project.formats[id]=f;
+  return f;
+}
+function changeStyle(id,key){
+  project.formats[id]=restyledFormat(project.formats[id],key);
 }
 function node(tag,content,cls){const el=document.createElement(tag);if(content!=null)el.textContent=content;if(cls)el.className=cls;return el;}
 function library(){
@@ -82,7 +89,8 @@ function arrangeLibrary(){
 }
 async function tiles(){
   const rev=++thumbGen,active=activeFormat(),p=project;
-  for(const b of document.querySelectorAll(".tpl")){
+  const buttons=$("legacyPick").open?document.querySelectorAll(".tpl"):$("templates").querySelectorAll(".tpl");
+  for(const b of buttons){
     const id=b.dataset.template; b.setAttribute("aria-pressed",String(id===active.template));
     const f=preset(id,active.width,active.height);
     f.image.src=active.image.src;
@@ -97,7 +105,7 @@ function targets(){
   const box=$("targets");box.replaceChildren();
   for(const [id,f] of Object.entries(project.formats)){
     const curr=id===project.active,wrap=node("div",null,"target"+(curr?" on":"")),check=node("input"),b=node("button"),shape=node("i",null,"shape"),txt=node("span");
-    check.type="checkbox";check.checked=project.selected.includes(id);check.setAttribute("aria-label",f.label+" ZIP에 포함");
+    check.type="checkbox";check.checked=project.selected.includes(id);check.setAttribute("aria-label",f.label+" ZIP에 포함");check.setAttribute("aria-description","체크한 규격에 스타일을 복사할 때도 사용합니다.");
     check.onchange=()=>{remember();project.selected=check.checked?[...project.selected,id]:project.selected.filter(k=>k!==id);sync();};
     b.setAttribute("aria-pressed",String(curr));b.title=f.label+" 편집";b.dataset.target=id;
     const ratio=f.width/f.height;shape.style.width=Math.round(16*Math.min(1,ratio))+"px";shape.style.height=Math.round(16*Math.min(1,1/ratio))+"px";
@@ -136,11 +144,14 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.
 document.querySelectorAll("[data-layer]").forEach(b=>b.onclick=()=>{layerKey=b.dataset.layer;sync();});
 $("guide").onchange=guard(stage);
 button("undo",async()=>{if(history.length){project=JSON.parse(history.pop());pendingEdit=null;await refresh();}});
-function spreadStyle(){
+function checkedStyleTargets(){
+  return project.selected.filter(id=>id!==project.active);
+}
+function spreadStyle(ids,copyDefaultRightPhoto){
   const source=activeFormat(),base=preset(source.template,source.width,source.height);
-  for(const [id,original] of Object.entries(project.formats)){
-    if(id===project.active)continue;
-    changeStyle(id,source.template);const target=project.formats[id];
+  const updates={};
+  for(const id of ids){
+    const target=restyledFormat(project.formats[id],source.template);
     for(const k of ["background","accent","shade"])target[k]=source[k];
     if(source.arrow)target.arrow={...source.arrow};
     const sx=target.width/source.width,sy=target.height/source.height,ss=Math.min(target.width,target.height)/Math.min(source.width,source.height);
@@ -152,18 +163,30 @@ function spreadStyle(){
     for(const k of ["focusX","focusY","fit","zoom"])target.image[k]=source.image[k];
     if("rotation" in source.image)target.image.rotation=source.image.rotation;
     if(templateInfo(source).secondaryImage){
-      if(!target.image.secondarySrc){target.image.secondarySrc=source.image.secondarySrc;target.image.usePrimaryOnRight=source.image.usePrimaryOnRight;}
+      if(copyDefaultRightPhoto&&!target.image.secondarySrc&&!target.image.usePrimaryOnRight){
+        target.image.secondarySrc=source.image.secondarySrc;target.image.usePrimaryOnRight=source.image.usePrimaryOnRight;
+      }
       target.image.secondaryFocusX=source.image.secondaryFocusX;target.image.secondaryFocusY=source.image.secondaryFocusY;
     }
     for(const layer of ["title","subtitle"]){
       const d=target.layers[layer],s=source.layers[layer],b=base.layers[layer];
       for(const k of ["color","align","weight","family","lineHeight","visible"])d[k]=s[k];
       for(const [k,scale,lo,hi] of [["x",sx,-8192,8192],["y",sy,-8192,8192],["width",sx,1,16384],["size",ss,1,4096],["stroke",ss,0,96]])offset(d,s,b,k,scale,lo,hi);
-      d.text=original.layers[layer].text;
     }
+    validateFormat(target);
+    updates[id]=target;
   }
+  remember();
+  Object.assign(project.formats,updates);
 }
-button("styleAll",async()=>{remember();spreadStyle();await refresh();tell("모든 규격에 "+nameOf(activeFormat().template)+" 스타일을 적용했습니다.");});
+async function applyStyleTo(ids,copyDefaultRightPhoto=false){
+  if(!ids.length)return;
+  spreadStyle(ids,copyDefaultRightPhoto);
+  await refresh();
+  tell(ids.length+"개 규격에 "+nameOf(activeFormat().template)+" 스타일을 적용했습니다.");
+}
+button("styleSelected",()=>applyStyleTo(checkedStyleTargets()));
+button("styleAll",()=>applyStyleTo(Object.keys(project.formats).filter(id=>id!==project.active),true));
 button("addFormat",async()=>{
   const w=Number($("customW").value),h=Number($("customH").value),label=$("customName").value.trim();
   const f={label,...preset(activeFormat().template,w,h)};validateFormat(f);
@@ -251,8 +274,9 @@ function showRefs(){
       const compare=node("button","이 원본으로 비교");compare.className="show-image";links.append(compare);
       compare.onclick=guard(async()=>{
         $("research").close();
+        $("catalogSearch").value="";
         if(t.refs.includes(r.id)||(!tied&&surface&&t.platform===surface)){
-          if($("catalog").hidden){setLiveComparison(true,r.id);await stage();}else{samplePair.setSource(r.id);}
+          if($("catalog").hidden){setLiveComparison(true,r.id);await stage();}else{await updateCatalogFilter(t);samplePair.setSource(r.id);}
           return;
         }
         viewCatalog();await setCatalogSurface(tied?(tied.platform||"genres"):surface,tied);
@@ -278,30 +302,55 @@ button("proof",async()=>{
     card.onclick=guard(async()=>{$("proofDialog").close();project.active=id;await refresh();});grid.append(card);
   }$("proofDialog").showModal();
 });button("closeProof",()=>$("proofDialog").close());
-new ResizeObserver(()=>{if(project)stage().catch(e=>tell(e.message));}).observe($("stage").parentElement);
-function viewCatalog(){
+$("legacyPick").addEventListener("toggle",guard(async()=>{if($("legacyPick").open)await tiles();}));
+new ResizeObserver(()=>{if(project&&$("catalog").hidden)stage().catch(e=>tell(e.message));}).observe($("stage").parentElement);
+async function viewCatalog(){
   $("catalog").hidden=false;document.body.classList.add("browsing");window.scrollTo(0,0);
+  if(!catalogPick){
+    const requested=new URLSearchParams(location.search).get("template");
+    const selected=catalogStyles.find(t=>t.id===requested);
+    const initial=selected||catalogStyles.find(t=>t.id===featuredDesign)||catalogStyles[0];
+    await setCatalogSurface(selected?(selected.platform||"genres"):"all",initial);
+  }
 }
 async function viewEditor(){
   $("catalog").hidden=true;document.body.classList.remove("browsing");
   await refresh();window.scrollTo(0,0);
 }
-async function catalog(){
+function catalog(){
   const styles=catalogStyles,grid=$("catalogGrid"),filters=$("groups");
-  for(const surface of [...nativeSurfaces,"genres"]){
-    const b=node("button",surface==="genres"?"블로그·유튜브 장르":refLabels[surface]);b.dataset.surface=surface;
+  for(const surface of ["all",...nativeSurfaces,"genres"]){
+    const b=node("button",surface==="all"?"전체":surface==="genres"?"블로그·유튜브 장르":refLabels[surface]);b.dataset.surface=surface;
     b.onclick=guard(()=>setCatalogSurface(surface));filters.append(b);
   }
-  await Promise.all(styles.map(async t=>{
+  const showcase=["travel-journal","threads-pocket-pass","reels-action-type"];
+  const stylesById=new Map(styles.map(t=>[t.id,t]));
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      observer.unobserve(target);
+      const t=stylesById.get(target.dataset.design),c=target.querySelector("canvas");
+      const def=definitions.find(d=>d.id===t.format),f=preset(t.id,def.width,def.height),p={version:2};
+      loadFormatImages(f,p).then(([img,secondary])=>draw(c,f,p,img,{scale:400/Math.max(f.width,f.height),secondary})).catch(e=>tell(e.message));
+    }
+  },{rootMargin:"120px"});
+  for(const t of styles){
     const card=node("button",null,"catalog-card"),well=node("span",null,"catalog-art"),c=node("canvas"),caption=node("span",null,"catalog-label");
     caption.append(node("strong",t.name),node("small",t.tag));well.append(c);
     card.append(well,caption);card.dataset.group=t.group;card.dataset.design=t.id;grid.append(card);
-    const def=definitions.find(d=>d.id===t.format),f=preset(t.id,def.width,def.height),p={version:2};
-    well.style.setProperty("--wash",f.background);const [image,secondary]=await loadFormatImages(f,p);
-    draw(c,f,p,image,{scale:700/Math.max(f.width,f.height),secondary});
+    observer.observe(card);
     card.onclick=guard(()=>chooseCatalog(t));
-  }));
-  await setCatalogSurface(catalogSurface);
+  }
+  for(const id of showcase){
+    const t=stylesById.get(id);if(!t)continue;
+    const pick=node("button",null,"cover-pick"),c=node("canvas"),caption=node("span",t.name);
+    pick.dataset.design=id;c.setAttribute("aria-hidden","true");pick.append(c,caption);
+    pick.onclick=guard(async()=>{
+      await setCatalogSurface(t.platform||"genres",t);
+      $("catalogFeature").scrollIntoView({block:"start"});
+    });
+    $("catalogPicks").append(pick);observer.observe(pick);
+  }
 }
 function photoCredits(){
   const target=$("credits");
@@ -313,10 +362,11 @@ function photoCredits(){
 button("browse",viewCatalog);button("resume",viewEditor);button("catalogRefs",()=>openRefs(false,catalogSurface));
 async function start(){
   project=fromSpec(bundle.project??{});
-  await Promise.all([preload(project),document.fonts.load('400 24px "Frame Display"',"한글"),document.fonts.load('700 24px "Frame Book"',"한글")]);
-  initializeComparison();library();await catalog();photoCredits();
-  if(!Object.keys(bundle.project||{}).some(k=>k!=="fileType"))viewCatalog();
-  await refresh();return true;
+  const galleryStart=!Object.keys(bundle.project||{}).some(k=>k!=="fileType");
+  await Promise.all([galleryStart?null:preload(project),document.fonts.load('400 24px "Frame Display"',"한글"),document.fonts.load('700 24px "Frame Book"',"한글")]);
+  initializeComparison();library();catalog();photoCredits();
+  if(galleryStart){await viewCatalog();sync();}else{await refresh();}
+  return true;
 }
 window.framepress={ready:start(),batch,getProject:()=>clone(project),setProject:async s=>{const p=fromSpec(s);await preload(p);remember();project=p;await viewEditor();},renderFile};
 window.framepress.ready.catch(e=>{tell(e.message);$("warning").textContent=e.message;});

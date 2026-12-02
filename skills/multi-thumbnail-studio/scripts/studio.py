@@ -297,6 +297,32 @@ def render_zip(html_path, target, expected):
         temp.unlink(missing_ok=True)
 
 
+def set_templates(spec, entries, definitions, styles):
+    """Switch layouts while retaining the format's dimensions and user content."""
+    if not entries:
+        return
+    defaults = {d["id"]: d["legacy" if spec.get("version") == 1 else "template"] for d in definitions}
+    formats = spec.setdefault("formats", {})
+    style_ids = {s["id"] for s in styles}
+    choices = {}
+    for entry in entries:
+        fid, separator, name = entry.partition("=")
+        if not separator or name not in style_ids or fid not in (defaults.keys() | formats.keys()):
+            fail(f"--template {entry}: 등록된 규격ID=템플릿ID가 필요합니다. --list-templates로 확인하세요.")
+        choices[fid] = name
+    for fid, name in choices.items():
+        current = formats.get(fid, {})
+        if current.get("template", defaults.get(fid, "split")) == name:
+            continue
+        target = {k: current[k] for k in ("label", "width", "height") if k in current}
+        target["template"] = name
+        image = current.get("image", {})
+        target["image"] = {k: image[k] for k in ("src", "secondarySrc", "usePrimaryOnRight") if k in image}
+        target["layers"] = {k: {"text": v["text"]} for k, v in current.get("layers", {}).items() if "text" in v}
+        formats[fid] = target
+    spec.setdefault("active", next(iter(choices)))
+
+
 def run():
     parser = argparse.ArgumentParser(description="프레임프레스 단일 HTML 생성 및 선택 규격 일괄 출력")
     parser.add_argument("--html", type=Path, default=Path("thumbnail-studio.html"), help="편집기 출력 경로")
@@ -311,14 +337,23 @@ def run():
                         help="두 사진을 쓰는 템플릿의 오른쪽 이미지")
     parser.add_argument("--format", choices=("png", "jpeg"), help="내보낼 이미지 형식")
     parser.add_argument("--select", help="내보낼 규격 ID를 쉼표로 연결")
+    parser.add_argument("--list-templates", action="store_true", help="템플릿 ID, 기본 규격, 이름을 표시")
+    parser.add_argument("--template", metavar="FORMAT=STYLE", action="append", default=[],
+                        help="규격별 템플릿 지정. 여러 번 사용 가능")
     parser.add_argument("--zip", type=Path, help="선택한 규격을 브라우저에서 ZIP으로 렌더링")
     args = parser.parse_args()
+    styles = read_json(ASSETS / "styles.json")
+    if args.list_templates:
+        print("템플릿 ID\t기본 규격\t이름")
+        for style in styles:
+            print(style["id"], style.get("format", "공통"), style["name"], sep="\t")
+        return
     spec = read_json(args.project) if args.project else {}
     if not isinstance(spec, dict):
         fail("프로젝트 최상위에 JSON 객체가 필요합니다.")
     definitions = read_json(ASSETS / "formats.json")
-    styles = read_json(ASSETS / "styles.json")
     validate_project(spec, definitions, styles)
+    set_templates(spec, args.template, definitions, styles)
     assets_read = [path for path in (args.project, args.image) if path]
     for key, value in (("title", args.title), ("subtitle", args.subtitle), ("brief", args.brief),
                        ("fileType", args.format)):

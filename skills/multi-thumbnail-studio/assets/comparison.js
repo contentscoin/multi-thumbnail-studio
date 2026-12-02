@@ -1,8 +1,9 @@
 const sourcesById=new Map([...Object.values(bundle.records).flat(),...bundle.designRefs].map(r=>[r.id,r]));
 const nativeSurfaces=["threads","instagram","shorts","reels"];
-let samplePair,livePair,catalogPick=null,catalogSurface="shorts",pairEditing=false;
+let samplePair,livePair,catalogPick=null,catalogSurface="all",pairEditing=false;
 let expandedOnly=false;
 const catalogStyles=templates.filter(t=>t.sample).sort((a,b)=>Number(b.edition==="expanded")-Number(a.edition==="expanded"));
+const featuredDesign="shorts-hook-stage";
 
 function referenceDate(r){
   const daily=r.source?.match(/\/daily\/(\d{4}-\d{2}-\d{2})/)?.[1];
@@ -18,12 +19,18 @@ function sourceImage(record,cssClass){
   if(cssClass==="record-mini")img.loading="lazy";
   const local=bundle.referencePreviews[record.id]?.data;
   const urls=[...new Set([local,record.image_url,record.rank_image_url].filter(Boolean))];
+  const notice=node("div",null,"missing-preview");
+  if(cssClass!=="record-mini"){
+    notice.append(node("strong","원본 미리보기를 열 수 없습니다"),node("span",record.title));
+  }
+  notice.append(link(record.url,"원본 게시물 보기 ↗"));
   let next=0;
   img.onerror=()=>{
     if(next<urls.length){img.src=urls[next++];return;}
-    const a=link(record.url,"원본에서 이미지 보기 ↗");a.className="missing-preview";img.replaceWith(a);
+    img.replaceWith(notice);
   };
-  if(urls.length)img.src=urls[next++];else img.onerror();
+  if(!urls.length)return notice;
+  img.src=urls[next++];
   return img;
 }
 function groupedOptions(select,title,records){
@@ -99,16 +106,29 @@ async function chooseCatalog(t){
   draw(samplePair.result,f,p,img,{scale:800/Math.max(f.width,f.height),secondary});
 }
 function updateCatalogFilter(preferred){
-  const list=catalogStyles.filter(t=>catalogSurface==="genres"?!t.platform:t.platform===catalogSurface);
+  const list=catalogStyles.filter(t=>catalogSurface==="all"||(catalogSurface==="genres"?!t.platform:t.platform===catalogSurface));
   const added=list.filter(t=>t.edition==="expanded");
   if(preferred&&preferred.edition!=="expanded"&&added.length)expandedOnly=false;
-  const filtering=expandedOnly&&added.length>0,visible=filtering?added:list;
+  if(preferred)$("catalogSearch").value="";
+  const query=$("catalogSearch").value.trim().normalize("NFKC").toLowerCase();
+  const words=query.split(/\s+/).filter(Boolean);
+  const filtering=expandedOnly&&added.length>0;
+  const visible=(filtering?added:list).filter(t=>{
+    const searchable=[t.name,t.tag,t.description,t.sample.title,t.sample.subtitle,t.sample.brief,t.group,t.id,refLabels[t.format],...t.refs].join(" ").normalize("NFKC").toLowerCase();
+    return words.every(word=>searchable.includes(word));
+  });
   const ids=new Set(visible.map(t=>t.id));
-  for(const card of $("catalogGrid").children)card.hidden=!ids.has(card.dataset.design);
+  for(const card of $("catalogGrid").children){
+    card.hidden=!ids.has(card.dataset.design);
+    card.style.order=catalogSurface==="all"&&card.dataset.design===featuredDesign?"-1":"";
+  }
   $("editionFilter").hidden=!added.length;
   $("expandedOnly").textContent="추가된 디자인 "+added.length;
   $("expandedOnly").setAttribute("aria-pressed",String(filtering));$("allEditions").setAttribute("aria-pressed",String(!filtering));
-  $("pickCount").textContent=filtering?added.length+" / "+list.length+"종":list.length+"종";
+  $("pickCount").textContent=filtering||words.length?visible.length+" / "+list.length+"종":list.length+"종";
+  $("catalogEmpty").hidden=Boolean(visible.length);
+  $("catalogFeature").hidden=!visible.length;
+  if(!visible.length)return;
   const next=preferred||catalogPick;
   return chooseCatalog(next&&ids.has(next.id)?next:visible[0]);
 }
@@ -116,7 +136,7 @@ function setCatalogSurface(surface,preferred){
   if(catalogSurface!==surface){$("catalogGrid").scrollTop=0;$("catalogGrid").scrollLeft=0;}
   catalogSurface=surface;
   document.querySelectorAll("#groups button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.surface===surface)));
-  const name=surface==="genres"?"장르 템플릿":refLabels[surface];
+  const name=surface==="all"?"전체 템플릿":surface==="genres"?"장르 템플릿":refLabels[surface];
   $("catalogPlatform").textContent=name;
   const study=bundle.platformStudies[surface];const body=$("studyBody");body.replaceChildren();$("platformStudy").open=false;
   $("platformStudy").querySelector("summary").textContent=study?name+" 상위 게시물 "+study.count+"건 · 선정 기준과 관찰":"장르 템플릿의 디자인 출처";
@@ -124,6 +144,9 @@ function setCatalogSurface(surface,preferred){
     const bullets=node("ul");for(const v of study.observations||[])bullets.append(node("li",v));body.append(bullets);
     const sources=study.sources||[study.source].filter(Boolean);
     sources.forEach((url,i)=>body.append(link(url,sources.length>1?"일간 순위 "+(i+1)+" ↗":"순위 출처 ↗")));
+  }else if(surface==="all"){
+    $("platformStudy").querySelector("summary").textContent="플랫폼별 레퍼런스 선정 기준";
+    for(const key of nativeSurfaces)body.append(node("p",refLabels[key]+" · "+bundle.platformStudies[key].scope));
   }else{body.append(node("p","고구마팜 토크 예능 8건과 Canva의 블로그·유튜브 디자인 각 24건을 조사해 구성했습니다."));}
   return updateCatalogFilter(preferred);
 }
@@ -144,6 +167,10 @@ function syncLiveComparison(){
 }
 function initializeComparison(){
   samplePair=new ComparisonView($("sampleComparison"),false);livePair=new ComparisonView($("liveComparison"),true);
+  $("catalogSearch").oninput=guard(()=>updateCatalogFilter());
+  button("resetCatalog",async()=>{
+    $("catalogSearch").value="";expandedOnly=false;await setCatalogSurface("all");$("catalogSearch").focus();
+  });
   button("allEditions",()=>{expandedOnly=false;return updateCatalogFilter();});
   button("expandedOnly",()=>{expandedOnly=true;return updateCatalogFilter();});
   button("compareToggle",async()=>{setLiveComparison(!pairEditing);await stage();});
