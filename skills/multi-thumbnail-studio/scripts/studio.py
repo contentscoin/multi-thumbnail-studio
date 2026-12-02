@@ -166,7 +166,7 @@ def validate_project(spec, definitions, styles):
     return selected
 
 
-def font_css():
+def font_css(asset_url=None):
     fonts_dir = ASSETS / "fonts"
     faces = (
         ("Frame Display", "BlackHanSans-Regular.woff2", "blackhansans-OFL.txt"),
@@ -174,25 +174,31 @@ def font_css():
     )
     result = []
     for family, font_file, license_file in faces:
-        data = base64.b64encode((fonts_dir / font_file).read_bytes()).decode("ascii")
+        font_path = fonts_dir / font_file
+        if asset_url:
+            url = asset_url(font_path)
+        else:
+            data = base64.b64encode(font_path.read_bytes()).decode("ascii")
+            url = f"data:font/woff2;base64,{data}"
         license_text = (fonts_dir / license_file).read_text(encoding="utf-8-sig")
         result.append(f"/* {font_file}\n{license_text}\n*/")
         result.append(
             f"@font-face {{font-family:'{family}';font-style:normal;font-weight:100 900;"
-            f"src:url(data:font/woff2;base64,{data}) format('woff2');}}"
+            f"src:url({url}) format('woff2');}}"
         )
     return "\n".join(result)
 
 
-def make_bundle(spec, definitions, styles):
+def make_bundle(spec, definitions, styles, asset_url=None):
     photos = read_json(REFERENCES / "photos.json")
     preview_path = REFERENCES / "comparison-previews.json"
+    image_url = asset_url or embed_image
     bundle = {
-        "demo": embed_image(ASSETS / "apollo.jpg"),
-        "demos": {photo["key"]: embed_image(ASSETS / photo["file"]) for photo in photos},
+        "demo": image_url(ASSETS / "apollo.jpg"),
+        "demos": {photo["key"]: image_url(ASSETS / photo["file"]) for photo in photos},
         "photos": photos,
         "designRefs": read_json(REFERENCES / "design-sources.json"),
-        "referencePreviews": read_json(preview_path) if preview_path.is_file() else {},
+        "referencePreviews": read_json(preview_path) if not asset_url and preview_path.is_file() else {},
         "platformStudies": read_json(REFERENCES / "platform-studies.json"),
         "formats": definitions, "styles": styles,
         "records": read_json(REFERENCES / "corpus.json"),
@@ -203,7 +209,7 @@ def make_bundle(spec, definitions, styles):
     safe_json = (json.dumps(bundle, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
                  .replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e"))
     replacements = {
-        "/*__STUDIO_CSS__*/": font_css() + "\n" + "\n".join(
+        "/*__STUDIO_CSS__*/": font_css(asset_url) + "\n" + "\n".join(
             (ASSETS / name).read_text(encoding="utf-8-sig") for name in ("studio.css", "comparison.css")),
         "/*__STUDIO_JS__*/": "\n".join((ASSETS / file).read_text(encoding="utf-8-sig")
                                       for file in ("engine.js", "editorial.js", "workshop.js",
